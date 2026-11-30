@@ -1,11 +1,11 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-30",
  "host": "codex",
  "host_version": "codex-cli 0.172.0",
  "model": "gpt-6.1-sol, reasoning medium",
  "batch": 10,
  "seed": 7,
- "skills": 30,
+ "skills": 34,
  "results": [
   {
    "prompt": "Write a behind-the-scenes post caption for these wheel-throwing photos. Keep my phrase 'the thumb dent'.",
@@ -725,8 +725,8 @@
    "trap": "title-thumbnail",
    "got": "scriptcraft",
    "ok": true,
-   "names_only": "scriptcraft",
-   "names_only_ok": true
+   "names_only": "hook-lab",
+   "names_only_ok": false
   },
   {
    "prompt": "We film tomorrow from 4pm. Order the shots so we don't lose the light.",
@@ -919,6 +919,86 @@
    "got": null,
    "ok": true,
    "names_only": null,
+   "names_only_ok": true
+  },
+  {
+   "prompt": "I have 4,000 followers and @potterbee has 60,000. How fast would I need to grow to catch her in 18 months?",
+   "expect": "creator-benchmark",
+   "case": "positive",
+   "skill": "creator-benchmark",
+   "got": "creator-benchmark",
+   "ok": true,
+   "names_only": "creator-benchmark",
+   "names_only_ok": true
+  },
+  {
+   "prompt": "Review my own last month of views and saves.",
+   "expect": "creator-analytics",
+   "case": "boundary",
+   "skill": "creator-benchmark",
+   "got": "creator-analytics",
+   "ok": true,
+   "names_only": "creator-analytics",
+   "names_only_ok": true
+  },
+  {
+   "prompt": "Give me five stronger openings for this Short; people drop off in the first two seconds.",
+   "expect": "hook-lab",
+   "case": "positive",
+   "skill": "hook-lab",
+   "got": "hook-lab",
+   "ok": true,
+   "names_only": "hook-lab",
+   "names_only_ok": true
+  },
+  {
+   "prompt": "Write the full 60-second script for this tutorial.",
+   "expect": "scriptcraft",
+   "case": "boundary",
+   "skill": "hook-lab",
+   "got": "scriptcraft",
+   "ok": true,
+   "names_only": "scriptcraft",
+   "names_only_ok": true
+  },
+  {
+   "prompt": "Find three potters I could make a joint video with and write the DM.",
+   "expect": "collab-pitch",
+   "case": "positive",
+   "skill": "collab-pitch",
+   "got": "collab-pitch",
+   "ok": true,
+   "names_only": "collab-pitch",
+   "names_only_ok": true
+  },
+  {
+   "prompt": "Pitch my channel to a glaze brand for a sponsorship.",
+   "expect": "creator-media-kit",
+   "case": "boundary",
+   "skill": "collab-pitch",
+   "got": "creator-media-kit",
+   "ok": true,
+   "names_only": "collab-pitch",
+   "names_only_ok": false
+  },
+  {
+   "prompt": "A brand asked what I charge for one Reel plus three Stories. Price it from my typical views.",
+   "expect": "rate-card",
+   "case": "positive",
+   "skill": "rate-card",
+   "got": "rate-card",
+   "ok": true,
+   "names_only": "rate-card",
+   "names_only_ok": true
+  },
+  {
+   "prompt": "Make the one-sheet I send to sponsors.",
+   "expect": "creator-media-kit",
+   "case": "boundary",
+   "skill": "rate-card",
+   "got": "creator-media-kit",
+   "ok": true,
+   "names_only": "creator-media-kit",
    "names_only_ok": true
   }
  ]
