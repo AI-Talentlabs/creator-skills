@@ -128,11 +128,11 @@ Every limit cites the page it came from and the date it was read (`--explain` pr
 
 | Requests | With descriptions | Names only (control) |
 | --- | --- | --- |
-| Should use the skill | 35/35 | 35/35 |
-| Should go elsewhere | 30/30 | 30/30 |
-| Hard (names mislead) | 24/24 | 24/24 |
+| Should use the skill | 39/39 | 39/39 |
+| Should go elsewhere | 34/34 | 33/34 |
+| Hard (names mislead) | 24/24 | 23/24 |
 
-The table covers the first 89 requests; the 8 for Creator benchmark, Hook lab, Collab pitch and Rate card were added after the run and are not scored yet. Run on 28 November 2026 with Codex CLI 0.172.0 (gpt-6.1-sol, medium reasoning); every answer is in [`evals/routing-results.json`](evals/routing-results.json). The control matters as much as the score: with this model, the skill names alone route every request, so routing isn't where the library is weak. The eval stays as a guard. A new skill that overlaps an existing one shows up as a miss. It's a proxy for how hosts choose skills, not a recording of one.
+Run on 30 November 2026 with Codex CLI 0.172.0 (gpt-6.1-sol, medium reasoning) over all 97 requests and 34 skills; every answer is in [`evals/routing-results.json`](evals/routing-results.json). The control matters as much as the score: with this model, the skill names alone route 95 of 97 requests. The two misses are where names overlap, and the descriptions settle both: tidying an existing TikTok opening goes to scriptcraft rather than hook-lab, and pitching a brand for a sponsorship goes to creator-media-kit rather than collab-pitch. The eval stays as a guard. A new skill that overlaps an existing one shows up as a miss. It's a proxy for how hosts choose skills, not a recording of one.
 
 **Checkers.** 26 unit tests cover each rule, including the counting examples X, Threads and Bluesky publish (`Hello, world! 👋` is 16 on X; a family emoji is 25 on Threads and 1 on Bluesky).
 
