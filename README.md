@@ -6,7 +6,7 @@ By [AI Talent Labs](https://www.ai-talentlabs.com) · [Browse the skills](https:
 
 [![CI](https://github.com/AI-Talentlabs/creator-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/AI-Talentlabs/creator-skills/actions/workflows/ci.yml)
 
-CreatorSkills is a library of 34 skills for creators who write, film, edit and publish with Codex or Claude Code. Bring the material you actually have: a rough take, two photos, a transcript, a sponsor brief or a small set of analytics. Five of the skills ship offline checkers, so platform limits, subtitle timing and sponsor disclosures are counted, not guessed.
+CreatorSkills is a library of 41 skills for creators who write, film, edit and publish with Codex or Claude Code. Bring the material you actually have: a rough take, two photos, a transcript, a sponsor brief or a small set of analytics. Five of the skills ship offline checkers, so platform limits, subtitle timing and sponsor disclosures are counted, not guessed. Seven analytics skills turn a CSV export into a one-page visual report with one command; see [Analytics reports](#analytics-reports).
 
 **Start here:** [ScriptCraft](content-creation/scriptcraft/SKILL.md) for what you say on camera, [CarouselCraft](content-creation/carouselcraft/SKILL.md) for swipe posts, [Social captions](content-creation/social-captions/SKILL.md) for the words under them.
 
@@ -29,6 +29,7 @@ CreatorSkills is a library of 34 skills for creators who write, film, edit and p
 | Film and edit | [Shot list and B-roll](content-creation/shoot-plan/SKILL.md) · [Clip selection](content-creation/clip-selects/SKILL.md) · [Subtitle editor](content-creation/subtitle-editor/SKILL.md) |
 | Publish and adapt | [Social captions](content-creation/social-captions/SKILL.md) · [Image descriptions](content-creation/image-descriptions/SKILL.md) · [Creator newsletter](content-creation/newsletter-editor/SKILL.md) · [Podcast show notes](content-creation/podcast-notes/SKILL.md) · [Content repurposing](content-creation/content-repurpose/SKILL.md) · [Localization](content-creation/content-localization/SKILL.md) |
 | After publication | [Community replies](content-creation/community-replies/SKILL.md) · [Creator analytics](content-creation/creator-analytics/SKILL.md) |
+| Analyse and report | [Channel report](content-creation/channel-report/SKILL.md) · [Retention curve](content-creation/retention-curve/SKILL.md) · [Posting heatmap](content-creation/posting-heatmap/SKILL.md) · [Format scorecard](content-creation/format-scorecard/SKILL.md) · [Outlier posts](content-creation/outlier-posts/SKILL.md) · [A/B test readout](content-creation/test-readout/SKILL.md) · [Sponsor campaign recap](content-creation/campaign-recap/SKILL.md) |
 | Grow the channel | [Creator benchmark](content-creation/creator-benchmark/SKILL.md) · [Hook lab](content-creation/hook-lab/SKILL.md) · [Collab pitch](content-creation/collab-pitch/SKILL.md) · [Rate card](content-creation/rate-card/SKILL.md) |
 
 ### More creator workflows
@@ -42,11 +43,29 @@ CreatorSkills is a library of 34 skills for creators who write, film, edit and p
 
 **Try three skills together:** [Turn reader comments into a three-frame Story and two trackable links](examples/audience-to-story/).
 
+### Analytics reports
+
+Hand the agent an export and ask a question; it runs the bundled script and gives you a standalone HTML page with charts that opens offline, prints to PDF and fits a phone. Every script uses only the Python standard library, never contacts a platform, and prints the sample size beside every ranking so three posts can't pass as a trend. Add `--svg-dir charts/` for slide-ready SVGs or `--json` for the numbers.
+
+| Ask | Skill | What you get | Example |
+| --- | --- | --- | --- |
+| "How's my channel doing this month?" | `channel-report` | This period against the last, views with a 7-day average, followers per platform, weekly engagement rate, best weekday | [report](examples/analytics/daily-report.html) |
+| "Where do people stop watching?" | `retention-curve` | The retention curve with drops and spikes shaded and labelled with your script beats | [report](examples/analytics/retention-report.html) |
+| "When should I post?" | `posting-heatmap` | A weekday-by-hour heatmap with post counts in every cell; thin cells greyed out | [report](examples/analytics/posts-heatmap.html) |
+| "Which format works best?" | `format-scorecard` | Every post as a dot beside its group's median, ranked only with enough posts | [report](examples/analytics/posts-scorecard.html) |
+| "Which posts broke out?" | `outlier-posts` | Each post as a multiple of the posts before it, skipping ones too new to judge | [report](examples/analytics/posts-outliers.html) |
+| "Did thumbnail B win?" | `test-readout` | Both rates with 95% ranges, the gap in points, a verdict or the sample still needed | [report](examples/analytics/thumbnail-test-readout.html) |
+| "Make the sponsor recap" | `campaign-recap` | Totals, per-deliverable charts, delivered against agreed, missing figures left blank | [report](examples/analytics/campaign-recap.html) |
+
+![Posting heatmap, retention curve and format scorecard reports made from the example data](docs/images/analytics-reports.png)
+
+The [AI Talent Labs creator dashboard](https://www.ai-talentlabs.com/dashboard) exports a CSV that `channel-report` reads as-is.
+
 [Browse prompts and worked examples](docs/CREATOR-PROMPTS.md) · [Eight carousel formats](content-creation/carouselcraft/references/format-prompts.md) · [Five-card Grok Bot example](examples/grok-bot-carousel/) · [Earlier trials](docs/CREATOR-TRIALS.md) · [Latest discovery and trials](docs/EXPANSION-2026-11-22.md)
 
 ## Install
 
-**Claude Code plugin** (Claude Code 2.1.275 or later), all 34 skills in one step:
+**Claude Code plugin** (Claude Code 2.1.275 or later), all 41 skills in one step:
 
 ```text
 /plugin install creator-skills --marketplace AI-Talentlabs/creator-skills
@@ -124,7 +143,7 @@ Every limit cites the page it came from and the date it was read (`--explain` pr
 
 ## Results
 
-**Routing.** [`evals/routing.json`](evals/routing.json) holds 97 requests: 39 that should use a particular skill (at least one per skill), 34 nearby requests, one per skill, that should go to a named sibling or to no skill, and 24 hard requests worded so the skill names alone point the wrong way. [`tools/routing_eval.py`](tools/routing_eval.py) gives a model every skill's name and description and asks it to pick one skill or none per request.
+**Routing.** [`evals/routing.json`](evals/routing.json) holds 114 requests: 46 that should use a particular skill (at least one per skill), 41 nearby requests, one per skill, that should go to a named sibling or to no skill, and 27 hard requests worded so the skill names alone point the wrong way. [`tools/routing_eval.py`](tools/routing_eval.py) gives a model every skill's name and description and asks it to pick one skill or none per request.
 
 | Requests | With descriptions | Names only (control) |
 | --- | --- | --- |
@@ -132,7 +151,7 @@ Every limit cites the page it came from and the date it was read (`--explain` pr
 | Should go elsewhere | 34/34 | 33/34 |
 | Hard (names mislead) | 24/24 | 23/24 |
 
-Run on 30 November 2026 with Codex CLI 0.172.0 (gpt-6.1-sol, medium reasoning) over all 97 requests and 34 skills; every answer is in [`evals/routing-results.json`](evals/routing-results.json). The control matters as much as the score: with this model, the skill names alone route 95 of 97 requests. The two misses are where names overlap, and the descriptions settle both: tidying an existing TikTok opening goes to scriptcraft rather than hook-lab, and pitching a brand for a sponsorship goes to creator-media-kit rather than collab-pitch. The eval stays as a guard. A new skill that overlaps an existing one shows up as a miss. It's a proxy for how hosts choose skills, not a recording of one.
+Run on 30 November 2026 with Codex CLI 0.172.0 (gpt-6.1-sol, medium reasoning) over the 97 requests and 34 skills that existed then (the seven analytics skills and their 17 requests are not in this run yet); every answer is in [`evals/routing-results.json`](evals/routing-results.json). The control matters as much as the score: with this model, the skill names alone route 95 of 97 requests. The two misses are where names overlap, and the descriptions settle both: tidying an existing TikTok opening goes to scriptcraft rather than hook-lab, and pitching a brand for a sponsorship goes to creator-media-kit rather than collab-pitch. The eval stays as a guard. A new skill that overlaps an existing one shows up as a miss. It's a proxy for how hosts choose skills, not a recording of one.
 
 **Checkers.** 26 unit tests cover each rule, including the counting examples X, Threads and Bluesky publish (`Hello, world! 👋` is 16 on X; a family emoji is 25 on Threads and 1 on Bluesky).
 

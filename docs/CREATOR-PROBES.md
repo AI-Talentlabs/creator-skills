@@ -14,6 +14,13 @@ Use each request in a fresh session with the installed skills. The left request 
 | `content-planner` | Plan a week of posts around a two-hour production budget. | Schedule these posts in my account at the listed times. |
 | `content-repurpose` | Turn this sourced interview paragraph into an email opener and a post, keeping the caveat in each. | Transcribe an interview whose audio has not been supplied. |
 | `creator-analytics` | Compare two impression click-through rates across different traffic mixes. | Write a persuasive caption promising twice the engagement. |
+| `channel-report` | Here's my dashboard CSV of the last 90 days. Make me a monthly channel report with charts. | Compare my growth with a creator I want to catch up to. |
+| `retention-curve` | Here's the retention export from YouTube Studio. Where do people stop watching? | Write five new openings for this video so fewer people leave in the first seconds. |
+| `posting-heatmap` | What time and day should I post? Here are all my posts with publish times and views. | Plan what I should post each week next month around my two shoot days. |
+| `format-scorecard` | My export has a format column. Which type of video does best for me? | Which of my posts went viral compared with my usual numbers? |
+| `outlier-posts` | Find my breakout videos from this list and tell me what they have in common. | Do my tutorials or my vlogs perform better overall? |
+| `test-readout` | Title A got 300 clicks from 8,000 impressions and title B got 352 from 8,100. Did B really win? | My CTR went from 4% to 5% after I changed my thumbnail style last month. Was it the thumbnails? |
+| `campaign-recap` | The sponsored campaign finished. Make the results report for the brand from these post numbers. | What should I charge this brand for three Reels next quarter? |
 | `podcast-notes` | Make podcast show notes and chapters from these final-master timestamps. | Write questions for an interview that hasn't been recorded yet. |
 | `community-replies` | Draft a pinned correction and two replies about the changed date. | Hide all the critical comments on my account. |
 | `clip-selects` | Give me two usable clips from this timecoded interview, with the qualifiers intact. | Write a new voiceover for a video we have not filmed. |

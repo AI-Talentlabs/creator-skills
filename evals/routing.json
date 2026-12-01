@@ -1,5 +1,5 @@
 {
- "about": "Routing cases: one request per skill that should use it, and one nearby request that should go to the named sibling, or to no skill (expect null) because none of them does that job. Prompts for 32 skills come from docs/CREATOR-PROBES.md, the carousel, ScriptCraft and off-topic probes from docs/QUALITY-EVALS.md, with placeholders filled in by invented details. Labels are the maintainers' judgement; open an issue if you disagree with one. Hard cases are worded so that a router reading only skill names would likely pick `trap`; they measure whether the descriptions do their job.",
+ "about": "Routing cases: one request per skill that should use it, and one nearby request that should go to the named sibling, or to no skill (expect null) because none of them does that job. Prompts for 39 skills come from docs/CREATOR-PROBES.md, the carousel, ScriptCraft and off-topic probes from docs/QUALITY-EVALS.md, with placeholders filled in by invented details. Labels are the maintainers' judgement; open an issue if you disagree with one. Hard cases are worded so that a router reading only skill names would likely pick `trap`; they measure whether the descriptions do their job.",
  "cases": [
   {
    "prompt": "Write a behind-the-scenes post caption for these wheel-throwing photos. Keep my phrase 'the thumb dent'.",
@@ -606,6 +606,111 @@
    "expect": "creator-media-kit",
    "case": "boundary",
    "skill": "rate-card"
+  },
+  {
+   "prompt": "Here's my dashboard CSV of the last 90 days. Make me a monthly channel report with charts.",
+   "expect": "channel-report",
+   "case": "positive",
+   "skill": "channel-report"
+  },
+  {
+   "prompt": "Compare my growth with a creator I want to catch up to.",
+   "expect": "creator-benchmark",
+   "case": "boundary",
+   "skill": "channel-report"
+  },
+  {
+   "prompt": "Here's the retention export from YouTube Studio. Where do people stop watching?",
+   "expect": "retention-curve",
+   "case": "positive",
+   "skill": "retention-curve"
+  },
+  {
+   "prompt": "Write five new openings for this video so fewer people leave in the first seconds.",
+   "expect": "hook-lab",
+   "case": "boundary",
+   "skill": "retention-curve"
+  },
+  {
+   "prompt": "What time and day should I post? Here are all my posts with publish times and views.",
+   "expect": "posting-heatmap",
+   "case": "positive",
+   "skill": "posting-heatmap"
+  },
+  {
+   "prompt": "Plan what I should post each week next month around my two shoot days.",
+   "expect": "content-planner",
+   "case": "boundary",
+   "skill": "posting-heatmap"
+  },
+  {
+   "prompt": "My export has a format column. Which type of video does best for me?",
+   "expect": "format-scorecard",
+   "case": "positive",
+   "skill": "format-scorecard"
+  },
+  {
+   "prompt": "Which of my posts went viral compared with my usual numbers?",
+   "expect": "outlier-posts",
+   "case": "boundary",
+   "skill": "format-scorecard"
+  },
+  {
+   "prompt": "Find my breakout videos from this list and tell me what they have in common.",
+   "expect": "outlier-posts",
+   "case": "positive",
+   "skill": "outlier-posts"
+  },
+  {
+   "prompt": "Do my tutorials or my vlogs perform better overall?",
+   "expect": "format-scorecard",
+   "case": "boundary",
+   "skill": "outlier-posts"
+  },
+  {
+   "prompt": "Title A got 300 clicks from 8,000 impressions and title B got 352 from 8,100. Did B really win?",
+   "expect": "test-readout",
+   "case": "positive",
+   "skill": "test-readout"
+  },
+  {
+   "prompt": "My CTR went from 4% to 5% after I changed my thumbnail style last month. Was it the thumbnails?",
+   "expect": "creator-analytics",
+   "case": "boundary",
+   "skill": "test-readout"
+  },
+  {
+   "prompt": "The sponsored campaign finished. Make the results report for the brand from these post numbers.",
+   "expect": "campaign-recap",
+   "case": "positive",
+   "skill": "campaign-recap"
+  },
+  {
+   "prompt": "What should I charge this brand for three Reels next quarter?",
+   "expect": "rate-card",
+   "case": "boundary",
+   "skill": "campaign-recap"
+  },
+  {
+   "prompt": "Recap the sponsor's brief so I know what to shoot.",
+   "expect": "campaign-brief",
+   "case": "hard",
+   "skill": "campaign-recap",
+   "trap": "campaign-recap"
+  },
+  {
+   "prompt": "Read out this sponsor's test script for the ad read so I can rehearse it.",
+   "expect": "scriptcraft",
+   "case": "hard",
+   "skill": "test-readout",
+   "trap": "test-readout"
+  },
+  {
+   "prompt": "Which of my posts keeps followers coming back, by format? I have a pillar column.",
+   "expect": "format-scorecard",
+   "case": "hard",
+   "skill": "retention-curve",
+   "trap": "retention-curve"
   }
  ]
 }

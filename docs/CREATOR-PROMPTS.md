@@ -82,6 +82,62 @@ Codex `$creator-analytics` · Claude Code `/creator-analytics`
 
 [Worked example and sources](../content-creation/creator-analytics/SKILL.md#worked-example)
 
+### Channel report
+
+Codex `$channel-report` · Claude Code `/channel-report`
+
+> Make a channel report from [export] for the last [28] days. Give me the HTML report and the three changes that matter, with the percentage-point change in engagement.
+
+[Worked example and source](../content-creation/channel-report/SKILL.md#worked-example)
+
+### Retention curve
+
+Codex `$retention-curve` · Claude Code `/retention-curve`
+
+> Chart the retention for [video] from [export]. Here are my beats: [timestamps]. Show the biggest drops and give me one edit note for each.
+
+[Worked example and source](../content-creation/retention-curve/SKILL.md#worked-example)
+
+### Posting heatmap
+
+Codex `$posting-heatmap` · Claude Code `/posting-heatmap`
+
+> Make a posting-time heatmap from [post export]. Times are in [time zone]. Tell me the top two slots with how many posts each rests on.
+
+[Worked example and source](../content-creation/posting-heatmap/SKILL.md#worked-example)
+
+### Format scorecard
+
+Codex `$format-scorecard` · Claude Code `/format-scorecard`
+
+> Compare my [formats, topics or series] using the [column] column in [export]. Rank only groups with enough posts and suggest one fair test.
+
+[Worked example and source](../content-creation/format-scorecard/SKILL.md#worked-example)
+
+### Outlier posts
+
+Codex `$outlier-posts` · Claude Code `/outlier-posts`
+
+> Find the posts in [export] that beat my normal, exported on [date]. List the top five with their multiples and ask me what they share.
+
+[Worked example and source](../content-creation/outlier-posts/SKILL.md#worked-example)
+
+### A/B test readout
+
+Codex `$test-readout` · Claude Code `/test-readout`
+
+> Variant A got [successes] from [trials] and B got [successes] from [trials], run at the same time. Did one win, and if not, how many more do I need?
+
+[Worked example and source](../content-creation/test-readout/SKILL.md#worked-example)
+
+### Sponsor campaign recap
+
+Codex `$campaign-recap` · Claude Code `/campaign-recap`
+
+> Build the recap for [brand]'s [campaign] from [deliverables CSV], read on [date], [n] deliverables agreed. Keep missing figures blank.
+
+[Worked example and source](../content-creation/campaign-recap/SKILL.md#worked-example)
+
 ### Podcast show notes and chapters
 
 Codex `$podcast-notes` · Claude Code `/podcast-notes`
