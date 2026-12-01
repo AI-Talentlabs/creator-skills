@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added seven analytics skills that turn a CSV export into a standalone visual HTML report with one command: Channel report, Retention curve, Posting heatmap, Format scorecard, Outlier posts, A/B test readout and Sponsor campaign recap. They share an offline, standard-library chart kit (`report_kit.py`), with example data and reports in `examples/analytics/`, 17 routing cases, probes, prompts and tests.
 - Added four growth skills: Creator benchmark, Hook lab, Collab pitch and Rate card, with routing probes and prompts.
 
 ## 0.4.0 — 2026-11-28
