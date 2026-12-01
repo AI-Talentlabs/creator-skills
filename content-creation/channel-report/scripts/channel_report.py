@@ -30,7 +30,7 @@ def load(path, args):
     header, rows = k.read_csv(path)
     dcol = k.find_col(header, DATE, args.date_col, what="date")
     tcol = k.find_col(header, TOTAL, args.followers_col, required=False)
-    ccol = None if tcol else k.find_col(header, CHANGE, args.gained_col, required=False)
+    ccol = k.find_col(header, CHANGE, args.gained_col, required=False)
     vcol = k.find_col(header, VIEWS, args.views_col, required=False)
     icols = {key: k.find_col(header, names, required=False) for key, names in INTERACTIONS.items()}
     pcol = k.find_col(header, PLATFORM, args.platform_col, required=False)
@@ -57,7 +57,8 @@ def load(path, args):
 def window_stats(data, start, end):
     rows = [r for r in data if start <= r["date"] <= end]
     views = [r["views"] for r in rows if r["views"] is not None]
-    eng_rows = [r for r in rows if r["views"] is not None and any(r[x] is not None for x in INTERACTIONS)]
+    present = [x for x in INTERACTIONS if any(r[x] is not None for r in data)]
+    eng_rows = [r for r in rows if r["views"] is not None and present and all(r[x] is not None for x in present)]
     acts = sum(sum(r[x] or 0 for x in INTERACTIONS) for r in eng_rows)
     seen_views = sum(r["views"] for r in eng_rows)
     change, measured = 0.0, 0
@@ -70,7 +71,7 @@ def window_stats(data, start, end):
             change += inside[-1]["followers"] - (before[-1] if before else inside[0])["followers"]
             measured += 1
         gains = [r["gained"] for r in mine if start <= r["date"] <= end and r["gained"] is not None]
-        if gains:
+        if gains and not snaps:
             change += sum(gains)
             measured += 1
     return {"days": len({r["date"] for r in rows}), "views": sum(views) if views else None,
@@ -142,7 +143,7 @@ def build(path, args):
     summary = {
         "file": str(path), "current_dates": [str(start), str(end)], "previous_dates": [str(pstart), str(pend)],
         "platforms": platforms, "current": cur, "previous": prev,
-        "views_change": change(cur["views"], prev["views"]),
+        "views_change": change(cur["views"], prev["views"]) if prev["days"] >= 0.8 * cur["days"] else None,
         "engagement_change_pp": (None if cur["engagement_rate"] is None or prev["engagement_rate"] is None
                                  else (cur["engagement_rate"] - prev["engagement_rate"]) * 100),
         "best_weekday": best[0] if best else None,
@@ -152,6 +153,8 @@ def build(path, args):
         notes.append(f"Only {cur['days']} of the last {args.days} days have data, so totals cover those days only.")
     if prev["days"] == 0:
         notes.append("There is no earlier period in the file, so nothing is compared.")
+    elif prev["days"] < 0.8 * cur["days"]:
+        notes.append(f"The previous {args.days} days have data on only {prev['days']} days, so views are not compared.")
     if len(platforms) > 1:
         notes.append("Followers are not added up across platforms: the same person can follow you in several places.")
     if not enough:

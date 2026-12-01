@@ -39,8 +39,8 @@ def read_csv(path: str | Path) -> tuple[list[str], list[dict[str, str]]]:
     if len(raw) > 20_000_000:
         raise DataError(f"{path}: file is over 20 MB; export a shorter date range")
     text = raw.decode("utf-8-sig", errors="replace")
-    sample = text[:4096]
-    delimiter = max(",;\t", key=sample.count) if any(d in sample for d in ",;\t") else ","
+    first = text.split("\n", 1)[0]
+    delimiter = max(",;\t", key=first.count) if any(d in first for d in ",;\t") else ","
     rows = list(csv.reader(io.StringIO(text), delimiter=delimiter))
     rows = [r for r in rows if any(cell.strip() for cell in r)]
     if len(rows) < 2:
@@ -95,6 +95,12 @@ def num(value: str | None) -> float | None:
     if not math.isfinite(v):
         raise DataError(f"{value!r} is not a finite number")
     return v
+
+
+def moment_minute(value: str) -> int | None:
+    """Minute past the hour of an ISO time, for ordering posts published in the same hour."""
+    m = re.match(r"\d{4}-\d{2}-\d{2}[T ]\d{1,2}:(\d{2})", value.strip())
+    return int(m.group(1)) if m else None
 
 
 def parse_when(value: str, utc_offset: float | None = None) -> tuple[date, int | None]:
@@ -486,7 +492,7 @@ def load_posts(path, *, metric: str | None = None, title_col: str | None = None,
     """One dict per post: title, day, hour (or None), value and any extra text columns."""
     header, rows = read_csv(path)
     tcol = find_col(header, TITLE, title_col, required=False)
-    dcol = find_col(header, PUBLISHED, date_col, required=need_date, what="publish date")
+    dcol = find_col(header, PUBLISHED, date_col, what="publish date") if need_date or date_col else None
     mcol = find_col(header, VIEWS, metric, what="views (or pass --metric)")
     xcols = {key: find_col(header, names, override, required=bool(override)) for key, (names, override)
              in (extra or {}).items()}
@@ -494,10 +500,11 @@ def load_posts(path, *, metric: str | None = None, title_col: str | None = None,
     for n, r in enumerate(rows, 2):
         try:
             day, hour = parse_when(r[dcol], utc_offset) if dcol else (None, None)
+            minute = moment_minute(r[dcol]) if dcol else None
             value = num(r[mcol])
         except DataError as e:
             raise DataError(f"{path}: row {n}: {e}") from None
-        post = {"row": n, "title": (r[tcol] if tcol else "") or f"Row {n}", "day": day, "hour": hour,
+        post = {"row": n, "title": (r[tcol] if tcol else "") or f"Row {n}", "day": day, "hour": hour, "minute": minute,
                 "value": value}
         for key, col in xcols.items():
             post[key] = r[col] if col else None

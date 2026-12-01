@@ -133,6 +133,40 @@ class Analytics(unittest.TestCase):
             with self.subTest(skill=skill):
                 self.report(skill, *args)
 
+    def test_review_regressions(self):
+        rows = [[f"2026-10-{d:02d}", 100] for d in range(1, 31)]
+        s = self.report("channel-report", self.write("p.csv", ["date", "views"], rows), "--days", "28")
+        self.assertIsNone(s["views_change"])
+        path = self.tmp / "semi.csv"
+        path.write_text("date;views;likes\n" + "".join(f'"Nov {d}, 2026";"1,000";"5"\n' for d in range(1, 15)))
+        self.assertEqual(self.report("channel-report", path, "--days", "7")["current"]["views"], 7000)
+        mixed = [[f"2026-11-{d:02d}", "YouTube", 100 + d, "", 50] for d in range(1, 15)]
+        mixed += [[f"2026-11-{d:02d}", "TikTok", "", 3, 50] for d in range(1, 15)]
+        s = self.report("channel-report", self.write("m.csv", ["date", "platform", "followers", "followers gained",
+                                                               "views"], mixed), "--days", "7")
+        self.assertEqual(s["current"]["follower_change"], 7 + 21)
+        gaps = [[f"2026-11-{d:02d}", 100, 5, 5 if d > 7 else ""] for d in range(1, 15)]
+        s = self.report("channel-report", self.write("g.csv", ["date", "views", "likes", "comments"], gaps), "--days", "7")
+        self.assertAlmostEqual(s["current"]["engagement_rate"], 0.10)
+        self.assertIsNone(s["previous"]["engagement_rate"])
+        ratio = [[i / 20, 1.8 - i * 0.05] for i in range(21)]
+        s = self.report("retention-curve", self.write("w.csv", ["elapsedVideoTimeRatio", "audienceWatchRatio"], ratio),
+                        "--duration", "200")
+        self.assertAlmostEqual(s["start_pct"], 180)
+        card = self.report("format-scorecard", self.write("f.csv", ["title", "published", "format", "views"],
+                                                          [[f"P{i}", "" if i == 0 else "2026-11-01", "Vlog", 10] for i in range(6)]))
+        self.assertEqual(card["groups"][0]["posts"], 6)
+        same_hour = [["Late", "2026-10-30 08:45", 9000]] + [[f"P{i}", f"2026-10-{i + 1:02d} 08:10", 1000] for i in range(29)]
+        s = self.report("outlier-posts", self.write("h.csv", ["title", "published", "views"], same_hour), "--as-of", "2026-11-30")
+        self.assertEqual(s["top"][0]["normal"], 1000)
+        empty = run("outlier-posts", self.write("e.csv", ["title", "published", "views"], [["A", "2026-11-01", ""]]),
+                    "--as-of", "2026-11-30")
+        self.assertEqual(empty.returncode, 2)
+        recap = self.report("campaign-recap", self.write("r.csv", ["deliverable", "views", "likes", "comments"],
+                                                         [["A", 1000, 100, 10], ["B", 1000, 100, ""]]),
+                            "--brand", "B", "--campaign", "C")
+        self.assertAlmostEqual(recap["engagement_rate"], 0.11)
+
     def test_bad_input_is_a_clear_error(self):
         out = run("channel-report", self.write("bad.csv", ["foo", "bar"], [[1, 2]]))
         self.assertEqual(out.returncode, 2)

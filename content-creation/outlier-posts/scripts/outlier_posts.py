@@ -36,7 +36,11 @@ def main(argv=None):
     except (k.DataError, OSError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
-    posts = sorted((x for x in posts if x["value"] is not None), key=lambda x: (x["day"], x["hour"] or 0, x["row"]))
+    posts = sorted((x for x in posts if x["value"] is not None),
+                   key=lambda x: (x["day"], x["hour"] or 0, x["minute"] or 0, x["row"]))
+    if not posts:
+        print(f"error: no post has a {mcol} value", file=sys.stderr)
+        return 2
     as_of = as_of or posts[-1]["day"]
     need = max(3, args.baseline // 2)
     for i, x in enumerate(posts):

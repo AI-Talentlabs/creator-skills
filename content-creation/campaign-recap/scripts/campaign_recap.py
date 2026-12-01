@@ -49,7 +49,11 @@ def main(argv=None):
         return 2
     total = {key: (sum(i[key] for i in items if i[key] is not None) if any(i[key] is not None for i in items) else None)
              for key in NUMERIC}
-    eng_items = [i for i in items if i["views"] and any(i[x] is not None for x in ("likes", "comments", "shares", "saves"))]
+    acts = ("likes", "comments", "shares", "saves")
+    reported = {p: [x for x in acts if any(i[x] is not None for i in items if i["platform"] == p)]
+                for p in {i["platform"] for i in items}}
+    eng_items = [i for i in items if i["views"] and reported[i["platform"]]
+                 and all(i[x] is not None for x in reported[i["platform"]])]
     eng = k.ratio(sum(sum(i[x] or 0 for x in ("likes", "comments", "shares", "saves")) for i in eng_items),
                   sum(i["views"] for i in eng_items)) if eng_items else None
     click_items = [i for i in items if i["views"] and i["clicks"] is not None]
@@ -63,6 +67,9 @@ def main(argv=None):
                for i in items if any(i[x] is None for x in ("views", "clicks"))]
     notes = ["Total views add up every play on every deliverable; one person can be counted more than once. "
              "Reach is shown only where the platform reported it, per deliverable, and is never summed into unique people."]
+    left_out = [i["deliverable"] for i in items if i["views"] and i not in eng_items]
+    if left_out and eng is not None:
+        notes.append("Engagement rate leaves out deliverables missing interaction counts their platform reports elsewhere: " + ", ".join(left_out) + ".")
     if missing:
         notes.append("Missing figures (left blank, not estimated): " + "; ".join(missing) + ".")
     if args.promised is not None and args.promised != len(items):

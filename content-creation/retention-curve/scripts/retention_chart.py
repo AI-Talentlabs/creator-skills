@@ -69,7 +69,7 @@ def load(args):
     if len(pts) < 5:
         raise k.DataError("need at least five points on the curve")
     pts.sort()
-    if max(v for _, v in pts) <= 1.5 and "%" not in rcol:
+    if "ratio" in k.norm(rcol) or ("%" not in rcol and max(v for _, v in pts) <= 1.5):
         pts = [(t, v * 100) for t, v in pts]
     return pts, duration or pts[-1][0]
 
