@@ -168,8 +168,9 @@ class LocalizationTests(unittest.TestCase):
 
 
 class CreatorLintTests(unittest.TestCase):
-    def lint(self, *args):
-        return subprocess.run([sys.executable, str(LINT), *map(str, args)], capture_output=True, text=True)
+    def lint(self, *args, input=None):
+        return subprocess.run([sys.executable, str(LINT), *map(str, args)], capture_output=True, text=True,
+                              input=input)
 
     def test_every_rule_is_listed_once_with_a_source_or_reason(self):
         result = self.lint("--list-rules")
@@ -199,6 +200,71 @@ class CreatorLintTests(unittest.TestCase):
         self.assertEqual(self.lint("subtitles", ROOT / "examples/creator-captions/example.vtt").returncode, 0)
         self.assertEqual(self.lint("subtitles", "/no/such/file.srt").returncode, 2)
         self.assertEqual(self.lint("--explain", "NOPE1").returncode, 2)
+
+    # --- stdin (-) and several files (#9) ---
+
+    def test_post_reads_one_caption_from_stdin(self):
+        result = self.lint("post", "-", "--platform", "instagram", "--sponsored",
+                           input="Nice lamp.\n#a #b #c #d #e #f\n")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("DIS601", result.stdout)
+        self.assertTrue(result.stdout.startswith("-:"), result.stdout)
+
+    def test_post_accepts_several_files_and_reports_each_by_name(self):
+        with tempfile.TemporaryDirectory() as td:
+            good = Path(td) / "good.txt"
+            good.write_text("Paid partnership with Lamp Co. Nice lamp.\n", encoding="utf-8")
+            bad = Path(td) / "bad.txt"
+            bad.write_text("Nice lamp.\n#a #b #c #d #e #f\n", encoding="utf-8")
+            result = self.lint("post", good, bad, "--platform", "instagram", "--sponsored", "--json")
+            self.assertEqual(result.returncode, 1, result.stderr)
+            found = json.loads(result.stdout)
+            self.assertEqual({f["file"] for f in found}, {str(bad)})
+            self.assertIn("DIS601", [f["code"] for f in found])
+
+    def test_post_mixes_files_and_stdin(self):
+        with tempfile.TemporaryDirectory() as td:
+            bad = Path(td) / "bad.txt"
+            bad.write_text("Nice lamp.\n#a #b #c #d #e #f\n", encoding="utf-8")
+            result = self.lint("post", bad, "-", "--platform", "instagram", "--sponsored", "--json",
+                               input="Paid partnership with Lamp Co. Nice lamp.\n")
+            found = json.loads(result.stdout)
+            self.assertEqual({f["file"] for f in found}, {str(bad)})
+
+    def test_post_missing_file_among_several_is_a_usage_error(self):
+        with tempfile.TemporaryDirectory() as td:
+            good = Path(td) / "good.txt"
+            good.write_text("Nice lamp.\n", encoding="utf-8")
+            result = self.lint("post", good, "/no/such/file.txt", "--platform", "instagram")
+            self.assertEqual(result.returncode, 2)
+
+    def test_alt_reads_from_stdin_and_several_files(self):
+        failing = "Image of a potter at the wheel.\n\nIMG_2041.jpg\n"
+        result = self.lint("alt", "-", "--platform", "instagram", "--json", input=failing)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        found = json.loads(result.stdout)
+        self.assertEqual({f["file"] for f in found}, {"-"})
+        self.assertIn("ALT402", [f["code"] for f in found])
+        with tempfile.TemporaryDirectory() as td:
+            good = Path(td) / "good.txt"
+            good.write_text("Chart: bookings rose from 12 in March to 30 in May.", encoding="utf-8")
+            bad = Path(td) / "bad.txt"
+            bad.write_text(failing, encoding="utf-8")
+            result = self.lint("alt", good, bad, "--platform", "instagram", "--json")
+            found = json.loads(result.stdout)
+            self.assertEqual({f["file"] for f in found}, {str(bad)})
+
+    def test_subtitles_reads_from_stdin(self):
+        track = "1\n00:00:01,000 --> 00:00:01,400\n" + "x" * 50 + "\n\n"
+        result = self.lint("subtitles", "-", "--json", input=track)
+        found = json.loads(result.stdout)
+        self.assertEqual(found[0]["file"], "-")
+        self.assertEqual(found[0]["code"], "SUB101")
+        # SUB101 is a warning, so plain stdin exits 0 and --strict exits 1.
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.lint("subtitles", "-", "--strict", input=track).returncode, 1)
+        clean = "WEBVTT\n\n00:01.000 --> 00:03.000\nShort line\n"
+        self.assertEqual(self.lint("subtitles", "-", input=clean).returncode, 0)
 
 
 class RoutingEvalTests(unittest.TestCase):
